@@ -1,58 +1,82 @@
 
-// ARENA DAILY - Website interactions
+document.addEventListener("DOMContentLoaded", function () {
+  // Current date
+  const today = document.getElementById("today");
+  if (today) {
+    today.textContent = new Date().toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
+  }
 
-document.addEventListener("DOMContentLoaded", () => {
-  // Update copyright year
-  const year = document.querySelector("#year");
+  // Copyright year
+  const year = document.getElementById("year");
   if (year) {
     year.textContent = new Date().getFullYear();
   }
 
   // Mobile navigation
-  const menuButton = document.querySelector(".menu-toggle");
-  const navigation = document.querySelector(".nav-links");
+  const menuBtn = document.getElementById("menuBtn");
+  const menu = document.getElementById("menu");
 
-  if (menuButton && navigation) {
-    menuButton.addEventListener("click", () => {
-      navigation.classList.toggle("active");
+  if (menuBtn && menu) {
+    menuBtn.addEventListener("click", function () {
+      menu.classList.toggle("open");
+    });
+
+    menu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        menu.classList.remove("open");
+      });
     });
   }
 
-  // News search and category filtering
-  const searchInput = document.querySelector("#newsSearch");
-  const filterButtons = document.querySelectorAll("[data-filter]");
-  const newsCards = document.querySelectorAll("[data-category]");
+  // News search and category filters
+  const search = document.getElementById("search");
+  const filterButtons = document.querySelectorAll(
+    "#filters button"
+  );
+  const stories = document.querySelectorAll(
+    "#storyCards .card"
+  );
 
-  let selectedCategory = "all";
+  let activeFilter = "all";
 
-  function filterNews() {
-    const searchTerm = searchInput
-      ? searchInput.value.toLowerCase().trim()
+  function updateStories() {
+    const term = search
+      ? search.value.toLowerCase().trim()
       : "";
 
-    newsCards.forEach(card => {
-      const category = card.dataset.category || "";
-      const text = card.textContent.toLowerCase();
+    stories.forEach(function (story) {
+      const category = story.dataset.cat || "";
+      const content = story.textContent.toLowerCase();
 
-      const categoryMatch =
-        selectedCategory === "all" ||
-        category.toLowerCase().includes(selectedCategory);
+      const matchesCategory =
+        activeFilter === "all" ||
+        category === activeFilter;
 
-      const searchMatch = text.includes(searchTerm);
+      const matchesSearch = content.includes(term);
 
-      card.style.display =
-        categoryMatch && searchMatch ? "" : "none";
+      story.style.display =
+        matchesCategory && matchesSearch ? "" : "none";
     });
   }
 
-  filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
-      selectedCategory = button.dataset.filter || "all";
-      filterNews();
+  filterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      activeFilter = button.dataset.filter || "all";
+
+      filterButtons.forEach(function (item) {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      updateStories();
     });
   });
 
-  if (searchInput) {
-    searchInput.addEventListener("input", filterNews);
+  if (search) {
+    search.addEventListener("input", updateStories);
   }
 });
