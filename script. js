@@ -1,0 +1,58 @@
+
+// ARENA DAILY - Website interactions
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Update copyright year
+  const year = document.querySelector("#year");
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+  // Mobile navigation
+  const menuButton = document.querySelector(".menu-toggle");
+  const navigation = document.querySelector(".nav-links");
+
+  if (menuButton && navigation) {
+    menuButton.addEventListener("click", () => {
+      navigation.classList.toggle("active");
+    });
+  }
+
+  // News search and category filtering
+  const searchInput = document.querySelector("#newsSearch");
+  const filterButtons = document.querySelectorAll("[data-filter]");
+  const newsCards = document.querySelectorAll("[data-category]");
+
+  let selectedCategory = "all";
+
+  function filterNews() {
+    const searchTerm = searchInput
+      ? searchInput.value.toLowerCase().trim()
+      : "";
+
+    newsCards.forEach(card => {
+      const category = card.dataset.category || "";
+      const text = card.textContent.toLowerCase();
+
+      const categoryMatch =
+        selectedCategory === "all" ||
+        category.toLowerCase().includes(selectedCategory);
+
+      const searchMatch = text.includes(searchTerm);
+
+      card.style.display =
+        categoryMatch && searchMatch ? "" : "none";
+    });
+  }
+
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      selectedCategory = button.dataset.filter || "all";
+      filterNews();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", filterNews);
+  }
+});
