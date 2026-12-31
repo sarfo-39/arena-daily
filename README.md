@@ -1,15 +1,15 @@
-# ARENA DAILY website
-A mobile-friendly static HTML starter for GitHub Pages.
+# ARENA DAILY — All-in-one website upgrade
+Mobile-friendly static football media website for GitHub Pages.
 
-## Publish on GitHub Pages (Android)
-1. Open your `arena-daily` repository on github.com.
-2. Tap **Add file** → **Upload files**.
-3. Upload `index.html` from this folder.
-4. Tap **Commit changes**.
-5. Open **Settings** → **Pages**.
-6. Under **Build and deployment**, choose **Deploy from a branch**.
-7. Select branch `main` and folder `/ (root)`, then tap **Save**.
-8. Wait a few minutes and open `https://YOUR-USERNAME.github.io/arena-daily/`.
+Files: `index.html`, `style.css`, `script.js`, `research-tracker.csv`, `CONTENT_GUIDE.md`.
 
-## Before going public
-Replace sample stories and fixture placeholders with verified information. Add your real contact and social links. Do not use unlicensed match footage, photographs, logos, or music.
+## Android publishing
+1. Download and extract the ZIP.
+2. Open https://github.com/sarfo-39/arena-daily
+3. Code → Add file → Upload files.
+4. Upload all five files directly into the repository root (not inside a folder).
+5. Commit changes; replace files with the same names.
+6. Settings → Pages → Deploy from a branch → `main` → `/(root)` → Save.
+7. Wait up to 10 minutes, then refresh https://sarfo-39.github.io/arena-daily/.
+
+The site is static. Fixtures, scores, stories and transfers are manual placeholders, not live feeds. No CMS, accounts, newsletter backend or auto-publishing is included. Add your own verified content and properly licensed media.
